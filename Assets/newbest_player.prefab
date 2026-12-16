@@ -42,6 +42,7 @@
           "_type": "gameobject",
           "go": "79460b87-4b6c-4169-b71b-22e018e81035"
         },
+        "CoyoteTime": 0.05,
         "DeaccelerationTime": 0,
         "DuckedHeight": 36,
         "DuckedSpeed": 140,
@@ -54,6 +55,7 @@
         },
         "FootstepVolume": 1,
         "HideBodyInFirstPerson": true,
+        "HoldToJump": true,
         "JumpSpeed": 300,
         "LookSensitivity": 1,
         "OnComponentDestroy": null,
@@ -167,21 +169,6 @@
         "Speed": 1
       },
       {
-        "__type": "BunnyHop",
-        "__guid": "10114d1d-c3b8-4d17-8289-c8f50354f07a",
-        "__enabled": true,
-        "Flags": 0,
-        "Controller": null,
-        "CoyoteTime": 0.05,
-        "JumpVelocity": 300,
-        "OnComponentDestroy": null,
-        "OnComponentDisabled": null,
-        "OnComponentEnabled": null,
-        "OnComponentFixedUpdate": null,
-        "OnComponentStart": null,
-        "OnComponentUpdate": null
-      },
-      {
         "__type": "WallJumpSlide",
         "__guid": "5f8d88bf-b17c-4803-a5a6-cce0d96040b7",
         "__enabled": true,
@@ -201,6 +188,7 @@
         "Stamina": 0,
         "StaminaDrainPerSecond": 20,
         "StaminaRegenPerSecond": 25,
+        "WallJumpPushOffSpeed": 220,
         "WallJumpReleaseDuration": 0.15,
         "WallJumpUpVelocity": 400,
         "WallJumpVelocityMultiplier": 200,

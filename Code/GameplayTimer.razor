@@ -22,9 +22,16 @@
         </div>
     </div>
 
-    @if ( _showStamina || _showBoost )
+    @if ( _showStamina || _showBoost || _moveSpeed.HasValue )
     {
         <div class="movement-status">
+            @if ( _moveSpeed is int speed )
+            {
+                <div class="meter-heading">
+                    <span>Speed</span>
+                    <span>@speed u/s</span>
+                </div>
+            }
             @if ( _showStamina )
             {
                 <div class="meter">
@@ -82,6 +89,7 @@
     private int _seconds;
     private int _stamina;
     private int _boostPercent;
+    private int? _moveSpeed;
     private bool _showStamina;
     private bool _showBoost;
     private bool _canStartGrapple;
@@ -101,6 +109,8 @@
         if ( !_movement.IsValid() || _movement.IsProxy )
             _movement = Scene.GetAllComponents<WallJumpSlide>().FirstOrDefault( movement => !movement.IsProxy );
 
+        var controller = _movement.IsValid() ? _movement.Controller : null;
+        _moveSpeed = controller.IsValid() ? (int)MathF.Round( controller.Velocity.WithZ( 0 ).Length ) : null;
         _showStamina = _movement.IsValid() && _movement.MaxStamina > 0f;
         _stamina = _showStamina
             ? (int)Math.Round( Math.Clamp( _movement.Stamina / _movement.MaxStamina, 0f, 1f ) * 100f )
@@ -109,7 +119,7 @@
         _wallrideButton = string.Equals( binding, "mouse2", StringComparison.OrdinalIgnoreCase ) ? "RMB" : binding;
 
         var hudHash = HashCode.Combine( _phase, _objective, _seconds, _stamina, _showStamina, _wallrideButton, _canStartGrapple );
-        return HashCode.Combine( hudHash, _showBoost, _boostPercent, _boostStatus, _boostButton );
+        return HashCode.Combine( hudHash, _showBoost, _boostPercent, _boostStatus, _boostButton, _moveSpeed );
     }
 
     private void UpdateBoostStatus()

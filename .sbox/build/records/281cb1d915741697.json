@@ -1,20 +1,20 @@
 {
   "Source": "newbest_player.prefab",
-  "Job": "244635e66fdc4e898cb56a8370f5f55c",
+  "Job": "b78bbbaa18344a75939d834104b0c0d5",
   "Outputs": {
     "newbest_player.prefab_c": {
-      "Size": 8625,
-      "Time": 639330402570339519,
-      "Hash": "251f81efcf52816c"
+      "Size": 8378,
+      "Time": 639330442601469737,
+      "Hash": "2f57936fb14934db"
     }
   },
   "Inputs": [
     {
       "Path": "c:/users/cody/documents/pizzatime/assets/newbest_player.prefab",
       "Exists": true,
-      "Checksum": 513105686,
-      "Size": 12797,
-      "Time": 639330402512547803
+      "Checksum": 3553622698,
+      "Size": 12424,
+      "Time": 639330442483876011
     },
     {
       "Path": "c:/users/cody/documents/pizzatime/assets/newbest_player.prefab_d",
@@ -35,5 +35,5 @@
   "Arguments": {},
   "Prerequisites": [],
   "ChangedWhileCompiling": false,
-  "Seconds": 0.21
+  "Seconds": 0.08
 }

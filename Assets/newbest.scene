@@ -326,6 +326,24 @@
           "OnComponentFixedUpdate": null,
           "OnComponentStart": null,
           "OnComponentUpdate": null
+        },
+        {
+          "__type": "DeliveryDestinationMarker",
+          "__guid": "741198e6-daa3-4fb2-98cb-11c8a623a5e6",
+          "__enabled": true,
+          "Flags": 0,
+          "Gameplay": {
+            "_type": "component",
+            "component_id": "7e5d5179-4cd4-478a-84ec-27eec6968594",
+            "go": "f80a18a1-ba8c-4253-ac20-967af502fc71",
+            "component_type": "WebSlingerGameplay"
+          },
+          "Map": {
+            "_type": "component",
+            "component_id": "0fc49419-1553-45b1-9ad4-93f35caec16b",
+            "go": "123e7e1c-fd74-4a89-a8d4-31529c2cea08",
+            "component_type": "MapInstance"
+          }
         }
       ],
       "Children": []

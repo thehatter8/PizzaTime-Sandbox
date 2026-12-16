@@ -1,20 +1,20 @@
 {
   "Source": "newbest.scene",
-  "Job": "df150d4a9573433ab63f66dcda46bae5",
+  "Job": "1d5ed635d99645049ecec8e92fedf58d",
   "Outputs": {
     "newbest.scene_c": {
-      "Size": 8304,
-      "Time": 639329913136907205,
-      "Hash": "e72e2f248be97265"
+      "Size": 8752,
+      "Time": 639330429493077453,
+      "Hash": "e36bfa7f9a23f81c"
     }
   },
   "Inputs": [
     {
       "Path": "c:/users/cody/documents/pizzatime/assets/newbest.scene",
       "Exists": true,
-      "Checksum": 3897364728,
-      "Size": 11714,
-      "Time": 639329913116131147
+      "Checksum": 3265315180,
+      "Size": 12396,
+      "Time": 639330429472309775
     },
     {
       "Path": "c:/users/cody/documents/pizzatime/assets/newbest.scene_d",
@@ -42,5 +42,5 @@
   "Arguments": {},
   "Prerequisites": [],
   "ChangedWhileCompiling": false,
-  "Seconds": 0.07
+  "Seconds": 0.14
 }

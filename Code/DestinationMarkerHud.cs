@@ -6,7 +6,8 @@ public sealed class DeliveryOverlay : Component
     [Property] public WebSlingerGameplay Gameplay { get; set; }
     [Property] public float EdgePadding { get; set; } = 48f;
 
-    private static readonly Color Accent = new( 1f, 0.68f, 0.38f );
+    private const float DestinationLabelHeight = 124f;
+    internal static readonly Color Accent = new( 1f, 0.68f, 0.38f );
     private static readonly Color Plate = new( 0.11f, 0.09f, 0.08f, 0.94f );
     private static readonly Color TextColor = new( 1f, 0.97f, 0.93f );
 
@@ -38,6 +39,7 @@ public sealed class DeliveryOverlay : Component
                 if ( !Gameplay.HasDeliveryDestination ) return;
                 target = Gameplay.CurrentDestination;
                 label = Gameplay.CurrentDestinationLabel;
+                markerHeight = DestinationLabelHeight;
             }
         }
 

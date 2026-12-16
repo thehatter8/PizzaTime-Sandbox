@@ -4,10 +4,12 @@ using Sandbox;
 public sealed class WallJumpSlide : Component
 {
 	internal const string WallrideAction = "Attack2";
+	private const float WallContactGrace = 0.1f;
 
 	[Property] public PlayerController Controller { get; set; }
 	[Property] public float WallJumpVelocityMultiplier { get; set; } = 400f;
 	[Property] public float WallJumpUpVelocity { get; set; } = 300f;
+	[Property] public float WallJumpPushOffSpeed { get; set; } = 220f;
 	[Property] public int MaxWallJumps { get; set; } = 5;
 	[Property] public float AirRegenDelay { get; set; } = 0.3f;
 	[Property] public float WallSlideDistance { get; set; } = 10f;
@@ -22,12 +24,14 @@ public sealed class WallJumpSlide : Component
 	private Rigidbody _rigidBody;
 	private float _currentSlideZ;
 	private Vector3 _lastWallNormal;
+	private Vector3 _lastWallContactPosition;
+	private float _wallContactRemaining;
 	private bool _mustTouchGroundForRegen;
 	private float _airRegenDelayTimer;
 	private int _wallJumpCount;
 	private bool _mustTouchGroundForWallJumpReset;
 	private float _wallJumpAirResetTimer;
-	private bool _wallJumpReleaseActive;
+	private bool _wallJumpRequested;
 	private float _wallJumpReleaseTimer;
 	[Property] public float WallJumpReleaseDuration { get; set; } = 0.15f;
 	protected override void OnStart()
@@ -40,93 +44,96 @@ public sealed class WallJumpSlide : Component
 	protected override void OnUpdate()
 	{
 		if ( IsProxy || !Controller.IsValid() || !_rigidBody.IsValid() ) return;
-		if ( Controller.IsOnGround )
-		{
-			_mustTouchGroundForRegen = false;
-			_airRegenDelayTimer = 0f;
-
-			_wallJumpCount = 0;
-			_mustTouchGroundForWallJumpReset = false;
-			_wallJumpAirResetTimer = 0f;
-		}
-		else
-		{
-			if ( _mustTouchGroundForRegen && _airRegenDelayTimer > 0f )
-			{
-				_airRegenDelayTimer -= Time.Delta;
-				if ( _airRegenDelayTimer <= 0f )
-					_mustTouchGroundForRegen = false;
-			}
-			if ( _mustTouchGroundForWallJumpReset && _wallJumpAirResetTimer > 0f )
-			{
-				_wallJumpAirResetTimer -= Time.Delta;
-				if ( _wallJumpAirResetTimer <= 0f )
-					_wallJumpCount = 0;
-			}
-		}
-		if ( Input.Pressed( "Jump" ) )
-		{
-			TryWallJump();
-		}
-		if ( _wallJumpReleaseActive )
-		{
-			_wallJumpReleaseTimer -= Time.Delta;
-			if ( _wallJumpReleaseTimer <= 0f )
-				_wallJumpReleaseActive = false;
-		}
+		if ( Input.Pressed( "Jump" ) && CanUseWallJumpInput() )
+			_wallJumpRequested = true;
 	}
 	protected override void OnFixedUpdate()
 	{
 		if ( IsProxy || !Controller.IsValid() || !_rigidBody.IsValid() ) return;
 
-		if ( IsWallSliding && Stamina <= 0f )
-		{
-			StopSlide();
-			return;
-		}
-		RegenStamina();
+		var jumpRequested = _wallJumpRequested;
+		_wallJumpRequested = false;
+		_wallJumpReleaseTimer = Math.Max( 0f, _wallJumpReleaseTimer - Time.Delta );
+		_wallContactRemaining = Math.Max( 0f, _wallContactRemaining - Time.Delta );
+
 		if ( Controller.IsOnGround )
 		{
-			StopSlide();
-			return;
-		}
-		if ( _wallJumpReleaseActive ) return;
-		if ( !Input.Down( WallrideAction ) )
-		{
-			StopSlide();
+			StopSlide( pushAway: false );
+			ClearWallContact();
+			_wallJumpReleaseTimer = 0f;
+			_mustTouchGroundForRegen = false;
+			_airRegenDelayTimer = 0f;
+			_wallJumpCount = 0;
+			_mustTouchGroundForWallJumpReset = false;
+			_wallJumpAirResetTimer = 0f;
+			RegenStamina();
 			return;
 		}
 
-		var forward = WorldRotation.Forward;
-		var right = WorldRotation.Right;
-		var traceForward = DoTrace( forward );
-		var traceBackward = DoTrace( -forward );
-		var traceRight = DoTrace( right );
-		var traceLeft = DoTrace( -right );
-		SceneTraceResult validTrace = default;
-		if ( IsValidTrace( traceForward ) ) validTrace = traceForward;
-		else if ( IsValidTrace( traceBackward ) ) validTrace = traceBackward;
-		else if ( IsValidTrace( traceRight ) ) validTrace = traceRight;
-		else if ( IsValidTrace( traceLeft ) ) validTrace = traceLeft;
-		if ( validTrace.Hit && Stamina > 0f )
+		AdvanceAirTimers();
+		RegenStamina();
+		if ( !Controller.IsAirborne )
 		{
+			StopSlide( pushAway: false );
+			ClearWallContact();
+			return;
+		}
+		if ( _wallJumpReleaseTimer > 0f ) return;
+
+		var wall = Stamina > 0f && Input.Down( WallrideAction ) ? FindWall() : default;
+		if ( wall.Hit )
+		{
+			_lastWallNormal = wall.Normal;
+			_lastWallContactPosition = WorldPosition;
+			_wallContactRemaining = WallContactGrace;
 			if ( !IsWallSliding )
 			{
 				IsWallSliding = true;
 				_currentSlideZ = 0f;
 				Stamina = Math.Max( 0f, Stamina - 10f );
 			}
-			_currentSlideZ = Math.Min( _currentSlideZ + SlideAcceleration * Time.Delta, SlideDownSpeed );
-			_lastWallNormal = validTrace.Normal;
-			var horizontal = StripWallPenetration( _rigidBody.Velocity.WithZ( 0 ), validTrace.Normal );
-			_rigidBody.Velocity = horizontal.WithZ( -_currentSlideZ );
-			Stamina = Math.Max( 0f, Stamina - StaminaDrainPerSecond * Time.Delta );
 		}
-		else
+
+		if ( jumpRequested && CanUseWallJumpInput() && TryWallJump() ) return;
+		if ( !wall.Hit )
 		{
-			if ( IsWallSliding )
-				StopSlide();
+			StopSlide();
+			return;
 		}
+
+		_currentSlideZ = Math.Min( _currentSlideZ + SlideAcceleration * Time.Delta, SlideDownSpeed );
+		var horizontal = StripWallPenetration( _rigidBody.Velocity.WithZ( 0 ), wall.Normal );
+		_rigidBody.Velocity = horizontal.WithZ( -_currentSlideZ );
+		Stamina = Math.Max( 0f, Stamina - StaminaDrainPerSecond * Time.Delta );
+	}
+	private void AdvanceAirTimers()
+	{
+		if ( _mustTouchGroundForRegen && _airRegenDelayTimer > 0f )
+		{
+			_airRegenDelayTimer -= Time.Delta;
+			if ( _airRegenDelayTimer <= 0f )
+				_mustTouchGroundForRegen = false;
+		}
+		if ( _mustTouchGroundForWallJumpReset && _wallJumpAirResetTimer > 0f )
+		{
+			_wallJumpAirResetTimer -= Time.Delta;
+			if ( _wallJumpAirResetTimer <= 0f )
+				_wallJumpCount = 0;
+		}
+	}
+	private SceneTraceResult FindWall()
+	{
+		var forward = WorldRotation.Forward;
+		var right = WorldRotation.Right;
+		var traceForward = DoTrace( forward );
+		var traceBackward = DoTrace( -forward );
+		var traceRight = DoTrace( right );
+		var traceLeft = DoTrace( -right );
+		if ( IsValidTrace( traceForward ) ) return traceForward;
+		if ( IsValidTrace( traceBackward ) ) return traceBackward;
+		if ( IsValidTrace( traceRight ) ) return traceRight;
+		if ( IsValidTrace( traceLeft ) ) return traceLeft;
+		return default;
 	}
 	private SceneTraceResult DoTrace( Vector3 dir )
 	{
@@ -151,14 +158,14 @@ public sealed class WallJumpSlide : Component
 			horizontal += wallNormal * intoWall;
 		return horizontal;
 	}
-	private void StopSlide()
+	private void StopSlide( bool pushAway = true )
 	{
 		if ( !IsWallSliding ) return;
 		IsWallSliding = false;
 		_currentSlideZ = 0f;
 		_mustTouchGroundForRegen = true;
 		_airRegenDelayTimer = AirRegenDelay;
-		if ( _lastWallNormal.Length > 0f )
+		if ( pushAway )
 		{
 			var pushForce = _lastWallNormal.WithZ( 0 ) * 120f;
 			_rigidBody.Velocity += pushForce;
@@ -170,27 +177,34 @@ public sealed class WallJumpSlide : Component
 		if ( !IsWallSliding )
 			Stamina = Math.Min( MaxStamina, Stamina + StaminaRegenPerSecond * Time.Delta );
 	}
-	private bool CanWallJumpNow()
+	private bool CanUseWallJumpInput()
 	{
-		return _wallJumpCount < MaxWallJumps;
+		// The controller handles ground jumps, including its coyote window.
+		return Controller.IsAirborne && Controller.TimeSinceGrounded > Controller.CoyoteTime;
+	}
+	private void ClearWallContact()
+	{
+		_wallContactRemaining = 0f;
+		_lastWallNormal = Vector3.Zero;
 	}
 	private bool TryWallJump()
 	{
-		if ( !CanWallJumpNow() ) return false;
-		if ( _lastWallNormal.Length == 0f ) return false;
-		_wallJumpReleaseActive = true;
+		if ( _wallJumpCount >= MaxWallJumps || _wallContactRemaining <= 0f ) return false;
+		if ( Vector3.DistanceBetween( WorldPosition, _lastWallContactPosition ) > Controller.BodyRadius + WallSlideDistance ) return false;
+
+		var wallNormal = _lastWallNormal.WithZ( 0 ).Normal;
+		var forward = WorldRotation.Forward.WithZ( 0 );
+		var alongWall = (forward - Vector3.Dot( forward, wallNormal ) * wallNormal).Normal;
+		var velocity = _rigidBody.Velocity;
+		var horizontal = StripWallPenetration( velocity.WithZ( 0 ), wallNormal );
+		var jump = alongWall * WallJumpVelocityMultiplier + wallNormal * WallJumpPushOffSpeed;
+		StopSlide( pushAway: false );
+		ClearWallContact();
+		_rigidBody.Velocity = (horizontal + jump).WithZ( velocity.z + WallJumpUpVelocity );
 		_wallJumpReleaseTimer = WallJumpReleaseDuration;
-		var forward = WorldRotation.Forward;
-		var wallPlaneForward = forward - Vector3.Dot( forward, _lastWallNormal ) * _lastWallNormal;
-		wallPlaneForward = wallPlaneForward.Normal;
-		var jumpVel = wallPlaneForward * WallJumpVelocityMultiplier;
-		jumpVel.z = WallJumpUpVelocity;
-		_rigidBody.Velocity += jumpVel;
 		_wallJumpCount++;
 		_mustTouchGroundForWallJumpReset = true;
 		_wallJumpAirResetTimer = AirRegenDelay;
-		_lastWallNormal = Vector3.Zero;
-		Log.Info( $"Walljump executed! Count: {_wallJumpCount}" );
 		return true;
 	}
 }
