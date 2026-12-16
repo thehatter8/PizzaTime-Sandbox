@@ -1,0 +1,379 @@
+{
+  "__guid": "29d5fda7-30db-4cb9-87ee-d39eece27d7e",
+  "GameObjects": [
+    {
+      "__guid": "d6fc61ec-e370-428b-b083-55fd4b853e64",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Multiplayer",
+      "Position": "-1474.38196,0,-11030.3398",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.NetworkHelper",
+          "__guid": "ea347a48-8716-4ff1-92c9-41c4e69450aa",
+          "__enabled": true,
+          "Flags": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PlayerPrefab": null,
+          "SpawnPoints": [],
+          "StartServer": true
+        },
+        {
+          "__type": "PizzaPlayerSpawner",
+          "__guid": "d8c6de87-3dd7-43b5-93f5-f6c52a558982",
+          "__enabled": true,
+          "Flags": 0,
+          "Map": {
+            "_type": "component",
+            "component_id": "0fc49419-1553-45b1-9ad4-93f35caec16b",
+            "go": "123e7e1c-fd74-4a89-a8d4-31529c2cea08",
+            "component_type": "MapInstance"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PlayerPrefab": {
+            "_type": "gameobject",
+            "prefab": "newbest_player.prefab"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "fff57db1-5e51-4367-9670-fc0d0ed73067",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Camera",
+      "Position": "-1474.38196,0,-10966.584",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "maincamera",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.CameraComponent",
+          "__guid": "a936b3c9-84b9-4b46-8c74-188bde3c2982",
+          "__enabled": true,
+          "Flags": 0,
+          "BackgroundColor": "0.33333,0.46275,0.52157,1",
+          "ClearFlags": "All",
+          "DisableAntiAliasing": false,
+          "EnablePostProcessing": true,
+          "FieldOfView": 60,
+          "FovAxis": "Horizontal",
+          "IsMainCamera": true,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "Orthographic": false,
+          "OrthographicHeight": 1204,
+          "PostProcessAnchor": null,
+          "Priority": 1,
+          "RenderExcludeTags": "",
+          "RenderTags": "",
+          "RenderTexture": null,
+          "TargetEye": "None",
+          "Viewport": "0,0,1,1",
+          "ZFar": 10000,
+          "ZNear": 10
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "123e7e1c-fd74-4a89-a8d4-31529c2cea08",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "MapRenderer",
+      "Position": "0,0,100",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ScreenPanel",
+          "__guid": "f03c3eab-263a-4e16-9253-9cadfbe189a5",
+          "__enabled": true,
+          "Flags": 0,
+          "AutoScreenScale": true,
+          "HideInScreenshots": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "Opacity": 1,
+          "Scale": 1,
+          "ScaleStrategy": "ConsistentHeight",
+          "TargetCamera": null,
+          "Timing": "AfterPostProcess",
+          "ZIndex": 100
+        },
+        {
+          "__type": "Sandbox.MapInstance",
+          "__guid": "0fc49419-1553-45b1-9ad4-93f35caec16b",
+          "__enabled": true,
+          "Flags": 0,
+          "__version": 1,
+          "EnableCollision": true,
+          "MapName": "3819578493",
+          "NoOrigin": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnMapLoaded": null,
+          "OnMapUnloaded": null,
+          "UseMapFromLaunch": false
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "54c76011-d29e-4458-bf5a-fc4b53180088",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Delivery HUD",
+      "Position": "-1060.41199,455.521301,-11004.5898",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ScreenPanel",
+          "__guid": "c4f0423e-f684-47e3-b731-27bb6a882c31",
+          "__enabled": true,
+          "Flags": 0,
+          "AutoScreenScale": true,
+          "HideInScreenshots": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "Opacity": 1,
+          "Scale": 1,
+          "ScaleStrategy": "ConsistentHeight",
+          "TargetCamera": null,
+          "Timing": "AfterPostProcess",
+          "ZIndex": 100
+        },
+        {
+          "__type": "Sandbox.GameplayTimer",
+          "__guid": "bfb22b34-0dc5-4b2d-b28e-8d3a1c784c37",
+          "__enabled": true,
+          "Flags": 0,
+          "Gameplay": {
+            "_type": "component",
+            "component_id": "7e5d5179-4cd4-478a-84ec-27eec6968594",
+            "go": "f80a18a1-ba8c-4253-ac20-967af502fc71",
+            "component_type": "WebSlingerGameplay"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null
+        },
+        {
+          "__type": "Sandbox.PizzaMenu",
+          "__guid": "9e106230-7b96-44db-8428-6a214765ac70",
+          "__enabled": true,
+          "Flags": 0
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "7430e7b8-4c91-4de7-991d-134217983dcc",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "WarmupPhase",
+      "Position": "-1240.35498,28.4003296,-10954.04",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 1,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 3,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "WebSlingerWarmup",
+          "__guid": "65c79a13-3e7e-4163-9d6b-f379fb2d19b5",
+          "__enabled": true,
+          "Flags": 0,
+          "Duration": 5,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PizzaSound": {
+            "Id": "d01a45c8-4880-4e0a-b6b3-eb7bee127717",
+            "Path": "sounds/pizzatime.sound"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "f80a18a1-ba8c-4253-ac20-967af502fc71",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "GameplayPhase",
+      "Position": "-1252.56006,-237.727997,-10955.5303",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 1,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 3,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "WebSlingerGameplay",
+          "__guid": "7e5d5179-4cd4-478a-84ec-27eec6968594",
+          "__enabled": true,
+          "Flags": 0,
+          "DeliveryDistance": 100,
+          "DestinationModel": {
+            "Id": "318496b2-dea3-4b17-af27-b0657ee2ab94",
+            "Path": "models/citizen_human/human.vmdl"
+          },
+          "Duration": 600,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PickupDistance": 100,
+          "PizzaModel": {
+            "Id": "dc6c8d89-ab64-467f-a732-73435cc07231",
+            "Path": "models/props/pizza/pizza.vmdl"
+          },
+          "Warmup": {
+            "_type": "component",
+            "component_id": "65c79a13-3e7e-4163-9d6b-f379fb2d19b5",
+            "go": "7430e7b8-4c91-4de7-991d-134217983dcc",
+            "component_type": "WebSlingerWarmup"
+          }
+        },
+        {
+          "__type": "DeliveryOverlay",
+          "__guid": "f33c5903-a3de-4a78-b949-2254a5ad56ad",
+          "__enabled": true,
+          "Flags": 0,
+          "EdgePadding": 48,
+          "Gameplay": {
+            "_type": "component",
+            "component_id": "7e5d5179-4cd4-478a-84ec-27eec6968594",
+            "go": "f80a18a1-ba8c-4253-ac20-967af502fc71",
+            "component_type": "WebSlingerGameplay"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null
+        }
+      ],
+      "Children": []
+    }
+  ],
+  "SceneProperties": {
+    "NetworkInterpolation": true,
+    "PhysicsMode": "Physics3D",
+    "TimeScale": 1,
+    "WantsSystemScene": true,
+    "Metadata": {},
+    "NavMesh": {
+      "Enabled": false,
+      "IncludeStaticBodies": true,
+      "IncludeKeyframedBodies": true,
+      "EditorAutoUpdate": false,
+      "AgentHeight": 64,
+      "AgentRadius": 16,
+      "AgentStepSize": 18,
+      "AgentMaxSlope": 40,
+      "GenerateLinks": false,
+      "AgentMaxDrop": 192,
+      "AgentMaxJumpDistance": 250,
+      "AgentMaxJumpHeight": 80,
+      "ExcludedBodies": "",
+      "IncludedBodies": "",
+      "DeferGeneration": false,
+      "CustomBounds": false
+    },
+    "GameObjectSystems": {
+      "Sandbox.Clutter.ClutterGridSystem": {
+        "Storage": {
+          "$blob": "91eee243-c65c-8086-a4bb-6778a76b101e",
+          "$refs": []
+        }
+      },
+      "Sandbox.SelectionSetsSystem": {
+        "Data": {
+          "SelectionSets": []
+        }
+      }
+    }
+  },
+  "ResourceVersion": 3,
+  "Title": null,
+  "Description": null,
+  "__references": [
+    "facepunch.pizza#143381"
+  ],
+  "__version": 3
+}

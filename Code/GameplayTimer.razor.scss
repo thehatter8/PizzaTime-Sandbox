@@ -1,0 +1,166 @@
+$ink: #fff8ee;
+$muted: #c6b9ae;
+$accent: #ffad62;
+$danger: #ff806b;
+$panel: #1b1816f0;
+$outline: #514238;
+
+GameplayTimer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	pointer-events: none;
+	font-family: Inter;
+	color: $ink;
+
+	.round-status, .movement-status {
+		background-color: $panel;
+		border: 1px solid $outline;
+		border-radius: 10px;
+		box-shadow: 0px 4px 16px #00000044;
+	}
+
+	.round-header {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 24px;
+		justify-content: center;
+	}
+
+	.round-status {
+		max-width: 90%;
+		min-height: 66px;
+		align-items: center;
+		padding: 11px 15px;
+		gap: 14px;
+	}
+
+	.round-copy {
+		flex-shrink: 1;
+		min-width: 0;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.phase {
+		color: $accent;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 1.4px;
+		text-transform: uppercase;
+	}
+
+	.objective {
+		font-size: 19px;
+		font-weight: 600;
+		word-break: break-word;
+	}
+
+	.clock {
+		font-size: 23px;
+		font-weight: 700;
+		flex-shrink: 0;
+		padding-left: 14px;
+		border-left: 1px solid $outline;
+
+		&.low {
+			color: $danger;
+		}
+	}
+
+	.reticle {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate( -50%, -50% );
+		width: 17px;
+		height: 17px;
+		border: 1px solid #171514dd;
+		border-radius: 50%;
+	}
+
+	.reticle-ring {
+		width: 100%;
+		height: 100%;
+		border: 1.5px solid #ffce54;
+		border-radius: 50%;
+
+		&.ready {
+			border-color: white;
+		}
+	}
+
+	.movement-status {
+		position: absolute;
+		left: 24px;
+		bottom: 24px;
+		width: 228px;
+		max-width: 85%;
+		padding: 12px 14px;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.meter {
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.meter-heading {
+		align-items: center;
+		justify-content: space-between;
+		font-size: 14px;
+		font-weight: 650;
+	}
+
+	.stamina-value {
+		color: $accent;
+	}
+
+	.boost-status {
+		color: $muted;
+		font-size: 12px;
+	}
+
+	.meter-track {
+		height: 5px;
+		background-color: #494036;
+		border-radius: 3px;
+		overflow: hidden;
+	}
+
+	.meter-fill {
+		height: 100%;
+		background-color: $accent;
+		border-radius: 3px;
+		transition: width 0.1s ease-out;
+
+		&.low {
+			background-color: $danger;
+		}
+
+		&.boost {
+			background-color: #8ad2da;
+		}
+	}
+
+	.movement-hint {
+		align-items: center;
+		gap: 6px;
+		color: $muted;
+		font-size: 11px;
+	}
+
+	.key {
+		flex-shrink: 0;
+		border: 1px solid $outline;
+		border-radius: 4px;
+		padding: 2px 5px;
+		color: $ink;
+		font-size: 10px;
+		font-weight: 650;
+	}
+}

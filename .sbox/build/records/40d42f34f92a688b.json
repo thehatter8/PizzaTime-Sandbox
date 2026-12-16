@@ -1,0 +1,82 @@
+{
+  "Source": "sounds/pizzatime.wav",
+  "Job": "bf858987191f44f5ab344163fc8970b2",
+  "Outputs": {
+    "sounds/pizzatime.vsnd_c": {
+      "Size": 16673,
+      "Time": 639329708782709904,
+      "Hash": "5a56c3de65a6dff9"
+    }
+  },
+  "Inputs": [
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/sounds/pizzatime.flac",
+      "Exists": false,
+      "Checksum": 0,
+      "Size": -1,
+      "Time": -1
+    },
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/sounds/pizzatime.mp3",
+      "Exists": false,
+      "Checksum": 0,
+      "Size": -1,
+      "Time": -1
+    },
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/sounds/pizzatime.ogg",
+      "Exists": false,
+      "Checksum": 0,
+      "Size": -1,
+      "Time": -1
+    },
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/sounds/pizzatime.opus",
+      "Exists": false,
+      "Checksum": 0,
+      "Size": -1,
+      "Time": -1
+    },
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/sounds/pizzatime.vsnd",
+      "Exists": false,
+      "Checksum": 0,
+      "Size": -1,
+      "Time": -1
+    },
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/sounds/pizzatime.wav",
+      "Exists": true,
+      "Checksum": 167850505,
+      "Size": 111864,
+      "Time": 639329699135900814
+    },
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/sounds/pizzatime.wav.meta",
+      "Exists": true,
+      "Checksum": 1037243330,
+      "Size": 54,
+      "Time": 639329700547657588
+    }
+  ],
+  "Special": [
+    {
+      "Compiler": "ResourceCompiler",
+      "Data": 0,
+      "Name": "Compiled reads recorded",
+      "Fingerprint": 1
+    },
+    {
+      "Compiler": "CompileSound",
+      "Data": 0,
+      "Name": "Sound Compiler Version",
+      "Fingerprint": 4
+    }
+  ],
+  "Arguments": {
+    "___OverrideInputData___": null
+  },
+  "Prerequisites": [],
+  "ChangedWhileCompiling": false,
+  "Seconds": 0.19
+}

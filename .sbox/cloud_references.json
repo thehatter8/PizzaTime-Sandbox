@@ -1,0 +1,34 @@
+{
+  "C:/Users/Cody/Documents/PizzaTime/Assets/bestversion_sofar.scene": {
+    "WriteTime": "2026-12-15T22:18:33.0401022Z",
+    "Length": 18189,
+    "Packages": []
+  },
+  "C:/Users/Cody/Documents/PizzaTime/Assets/pizzaplayer.prefab": {
+    "WriteTime": "2026-12-15T22:18:33.2448029Z",
+    "Length": 32873,
+    "Packages": []
+  },
+  "C:/Users/Cody/Documents/PizzaTime/Assets/sounds/pizzatime.sound": {
+    "WriteTime": "2026-12-15T22:18:33.432219Z",
+    "Length": 912,
+    "Packages": []
+  },
+  "C:/Users/Cody/Documents/PizzaTime/Assets/scenes/minimal.scene": {
+    "WriteTime": "2026-12-15T22:18:33.3602551Z",
+    "Length": 9192,
+    "Packages": []
+  },
+  "C:/Users/Cody/Documents/PizzaTime/Assets/newbest.scene": {
+    "WriteTime": "2026-12-16T04:15:11.6131147Z",
+    "Length": 11714,
+    "Packages": [
+      "facepunch.pizza#143381"
+    ]
+  },
+  "C:/Users/Cody/Documents/PizzaTime/Assets/newbest_player.prefab": {
+    "WriteTime": "2026-12-16T17:50:51.2547803Z",
+    "Length": 12797,
+    "Packages": []
+  }
+}

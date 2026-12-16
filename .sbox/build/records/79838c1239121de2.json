@@ -1,0 +1,25 @@
+{
+  "Source": "pizzaplayer.prefab",
+  "Job": "97e2f64a07dd45b0a2c7aa36977a928e",
+  "Outputs": {
+    "pizzaplayer.prefab_c": {
+      "Size": 20092,
+      "Time": 639329699132831684,
+      "Hash": "e52d41f34345f479"
+    }
+  },
+  "Inputs": [
+    {
+      "Path": "C:/Users/Cody/Documents/PizzaTime/Assets/pizzaplayer.prefab",
+      "Exists": true,
+      "Checksum": 1018959839,
+      "Size": 32873,
+      "Time": 639329699132448029
+    }
+  ],
+  "Special": [],
+  "Arguments": {},
+  "Prerequisites": [],
+  "ChangedWhileCompiling": false,
+  "Seconds": 0
+}

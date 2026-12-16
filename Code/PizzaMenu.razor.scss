@@ -1,0 +1,81 @@
+PizzaMenu {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 100;
+	pointer-events: none;
+	font-family: Inter;
+	color: #fff8ee;
+
+	&.open {
+		pointer-events: all;
+	}
+
+	.menu-background {
+		position: absolute;
+		left: 0;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		align-items: center;
+		justify-content: center;
+		background-color: #1211101d;
+		backdrop-filter: blur(2px);
+		pointer-events: all;
+	}
+
+	.menu-window {
+		width: 500px;
+		max-width: 90%;
+		min-height: 250px;
+		flex-direction: column;
+		background-color: #1b1816f5;
+		border: 1px solid #544b43;
+		border-radius: 8px;
+		box-shadow: 0px 10px 32px #00000055;
+	}
+
+	.menu-header {
+		align-items: center;
+		justify-content: space-between;
+		min-height: 58px;
+		padding: 8px 14px;
+		border-bottom: 1px solid #413a35;
+	}
+
+	.menu-tabs {
+		gap: 6px;
+	}
+
+	.tab, .close {
+		align-items: center;
+		justify-content: center;
+		min-height: 34px;
+		padding: 0 12px;
+		pointer-events: all;
+		color: #d7cdc3;
+		background-color: transparent;
+		cursor: pointer;
+		font-size: 14px;
+		font-weight: 650;
+
+		&:hover, &.selected {
+			background-color: #36312d;
+			color: #fff8ee;
+		}
+	}
+
+	.close {
+		width: 34px;
+		padding: 0;
+		font-size: 24px;
+	}
+
+	.menu-content {
+		padding: 22px 24px;
+		font-size: 20px;
+		font-weight: 600;
+	}
+}

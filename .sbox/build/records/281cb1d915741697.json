@@ -1,0 +1,39 @@
+{
+  "Source": "newbest_player.prefab",
+  "Job": "244635e66fdc4e898cb56a8370f5f55c",
+  "Outputs": {
+    "newbest_player.prefab_c": {
+      "Size": 8625,
+      "Time": 639330402570339519,
+      "Hash": "251f81efcf52816c"
+    }
+  },
+  "Inputs": [
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/newbest_player.prefab",
+      "Exists": true,
+      "Checksum": 513105686,
+      "Size": 12797,
+      "Time": 639330402512547803
+    },
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/newbest_player.prefab_d",
+      "Exists": false,
+      "Checksum": 0,
+      "Size": -1,
+      "Time": -1
+    }
+  ],
+  "Special": [
+    {
+      "Compiler": "ResourceCompiler",
+      "Data": 0,
+      "Name": "Compiled reads recorded",
+      "Fingerprint": 1
+    }
+  ],
+  "Arguments": {},
+  "Prerequisites": [],
+  "ChangedWhileCompiling": false,
+  "Seconds": 0.21
+}

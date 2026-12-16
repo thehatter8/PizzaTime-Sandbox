@@ -1,0 +1,25 @@
+{
+  "Source": "sounds/pizzatime.sound",
+  "Job": "ff2e2d168b9144d69900df7838b223d0",
+  "Outputs": {
+    "sounds/pizzatime.sound_c": {
+      "Size": 843,
+      "Time": 639329699134697525,
+      "Hash": "fe2e34c475f8307c"
+    }
+  },
+  "Inputs": [
+    {
+      "Path": "C:/Users/Cody/Documents/PizzaTime/Assets/sounds/pizzatime.sound",
+      "Exists": true,
+      "Checksum": 3504744261,
+      "Size": 912,
+      "Time": 639329699134322190
+    }
+  ],
+  "Special": [],
+  "Arguments": {},
+  "Prerequisites": [],
+  "ChangedWhileCompiling": false,
+  "Seconds": 0
+}

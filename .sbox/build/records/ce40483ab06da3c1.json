@@ -1,0 +1,46 @@
+{
+  "Source": "newbest.scene",
+  "Job": "df150d4a9573433ab63f66dcda46bae5",
+  "Outputs": {
+    "newbest.scene_c": {
+      "Size": 8304,
+      "Time": 639329913136907205,
+      "Hash": "e72e2f248be97265"
+    }
+  },
+  "Inputs": [
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/newbest.scene",
+      "Exists": true,
+      "Checksum": 3897364728,
+      "Size": 11714,
+      "Time": 639329913116131147
+    },
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/newbest.scene_d",
+      "Exists": true,
+      "Checksum": 4059894810,
+      "Size": 48,
+      "Time": 639329860155007090
+    },
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/newbest_scene_data/baked.input",
+      "Exists": false,
+      "Checksum": 0,
+      "Size": -1,
+      "Time": -1
+    }
+  ],
+  "Special": [
+    {
+      "Compiler": "ResourceCompiler",
+      "Data": 0,
+      "Name": "Compiled reads recorded",
+      "Fingerprint": 1
+    }
+  ],
+  "Arguments": {},
+  "Prerequisites": [],
+  "ChangedWhileCompiling": false,
+  "Seconds": 0.07
+}

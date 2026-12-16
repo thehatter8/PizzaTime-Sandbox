@@ -1,0 +1,25 @@
+{
+  "Source": "BestVersion_SoFar.scene",
+  "Job": "16e3231121aa41409d7284ccf5660ccb",
+  "Outputs": {
+    "bestversion_sofar.scene_c": {
+      "Size": 11384,
+      "Time": 639329699130765391,
+      "Hash": "aa410a4bc90f4376"
+    }
+  },
+  "Inputs": [
+    {
+      "Path": "C:/Users/Cody/Documents/PizzaTime/Assets/bestversion_sofar.scene",
+      "Exists": true,
+      "Checksum": 2423686376,
+      "Size": 18189,
+      "Time": 639329699130401022
+    }
+  ],
+  "Special": [],
+  "Arguments": {},
+  "Prerequisites": [],
+  "ChangedWhileCompiling": false,
+  "Seconds": 0
+}

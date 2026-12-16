@@ -1,0 +1,19 @@
+@using Sandbox;
+@using Sandbox.UI;
+@inherits PanelComponent
+@namespace Sandbox
+
+<root>
+	@if ( Warm?.TimeRemaining > 0 )
+	{
+		<div class="WarmupUIPanel">
+			<p>Placing pizza in @Warm.TimeRemaining</p>
+		</div>
+	}
+</root>
+
+@code
+{
+	[Property] WebSlingerWarmup Warm { get; set; }
+	protected override int BuildHash() => Warm?.TimeRemaining ?? 0;
+}

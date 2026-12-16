@@ -1,0 +1,34 @@
+@using Sandbox;
+@using Sandbox.UI;
+@using System;
+@inherits PanelComponent
+@namespace Sandbox
+
+<root>
+    @if ( WallJumpComponent.IsValid() )
+    {
+        <div class="stamina">
+            <div>Wallride Stamina: @RoundedStamina</div>
+            @if ( !string.IsNullOrEmpty( WallrideButton ) )
+            {
+                <div class="wallride-hint">Hold @WallrideButton near a wall in midair</div>
+            }
+        </div>
+    }
+</root>
+
+@code
+{
+    private WallJumpSlide WallJumpComponent;
+
+    private int RoundedStamina => (int)Math.Round(WallJumpComponent?.Stamina ?? 0f);
+    private string WallrideButton => Input.GetButtonOrigin( WallJumpSlide.WallrideAction );
+
+    protected override int BuildHash()
+    {
+        if ( !WallJumpComponent.IsValid() || WallJumpComponent.IsProxy )
+            WallJumpComponent = Scene.GetAllComponents<WallJumpSlide>().FirstOrDefault( movement => !movement.IsProxy );
+
+        return HashCode.Combine( WallJumpComponent, RoundedStamina, WallJumpComponent.IsValid() ? WallrideButton : null );
+    }
+}

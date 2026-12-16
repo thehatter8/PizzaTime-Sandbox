@@ -1,0 +1,78 @@
+@using Sandbox;
+@using Sandbox.UI;
+@using System;
+@inherits PanelComponent
+@namespace Sandbox
+
+<root class=@( _open ? "open" : "" )>
+    @if ( _open )
+    {
+        <div class="menu-background">
+            <div class="menu-window">
+                <div class="menu-header">
+                    <div class="menu-tabs">
+                        @if ( Networking.IsHost )
+                        {
+                            <button class=@( ShowAdmin ? "tab selected" : "tab" ) onclick=@SelectAdmin>HOST ONLY</button>
+                        }
+                        <button class=@( ShowAdmin ? "tab" : "tab selected" ) onclick=@SelectWip>WIP</button>
+                    </div>
+                    <button class="close" title="Close menu" onclick=@CloseMenu>×</button>
+                </div>
+                <div class="menu-content">@( ShowAdmin ? "Admin" : "WIP" )</div>
+            </div>
+        </div>
+    }
+</root>
+
+@code
+{
+    private bool _open;
+    private bool _adminSelected;
+    private MouseVisibility _previousMouseVisibility;
+    private bool ShowAdmin => Networking.IsHost && _adminSelected;
+
+    protected override void OnUpdate()
+    {
+        if ( Application.IsHeadless ) return;
+
+        if ( _open && Input.EscapePressed )
+        {
+            Input.EscapePressed = false;
+            CloseMenu();
+            return;
+        }
+
+        if ( !Input.Pressed( "Menu" ) ) return;
+
+        if ( _open )
+        {
+            CloseMenu();
+            return;
+        }
+
+        _previousMouseVisibility = Mouse.Visibility;
+        Mouse.Visibility = MouseVisibility.Visible;
+        _adminSelected = Networking.IsHost;
+        _open = true;
+    }
+
+    protected override int BuildHash() => HashCode.Combine( _open, Networking.IsHost, ShowAdmin );
+
+    private void SelectAdmin() => _adminSelected = Networking.IsHost;
+    private void SelectWip() => _adminSelected = false;
+
+    private void CloseMenu()
+    {
+        if ( !_open ) return;
+
+        _open = false;
+        Mouse.Visibility = _previousMouseVisibility;
+    }
+
+    protected override void OnDisabled()
+    {
+        CloseMenu();
+        base.OnDisabled();
+    }
+}

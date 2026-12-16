@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+  </Configurations>
+  <Project Path="Code/pizzatime_new.csproj" />
+  <Project Path="Editor/pizzatime_new.editor.csproj" />
+  <Folder Name="/Tools/">
+    <Project Path="../../../../Program Files (x86)/Steam/steamapps/common/sbox/addons/tools/Code/Base Editor Library.csproj" />
+    <Project Path="../../../../Program Files (x86)/Steam/steamapps/common/sbox/editor/ActionGraph/Code/actiongraph.csproj" />
+    <Project Path="../../../../Program Files (x86)/Steam/steamapps/common/sbox/editor/AnimGraph/Code/animgraph.csproj" />
+    <Project Path="../../../../Program Files (x86)/Steam/steamapps/common/sbox/editor/AnimGraph/UnitTests/animgraph.unittest.csproj" />
+    <Project Path="../../../../Program Files (x86)/Steam/steamapps/common/sbox/editor/Hammer/Code/hammer.csproj" />
+    <Project Path="../../../../Program Files (x86)/Steam/steamapps/common/sbox/editor/MovieMaker/Code/moviemaker.csproj" />
+    <Project Path="../../../../Program Files (x86)/Steam/steamapps/common/sbox/editor/MovieMaker/UnitTests/moviemaker.unittest.csproj" />
+    <Project Path="../../../../Program Files (x86)/Steam/steamapps/common/sbox/editor/ShaderGraph/Code/shadergraph.csproj" />
+  </Folder>
+</Solution>

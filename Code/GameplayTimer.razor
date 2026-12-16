@@ -1,0 +1,164 @@
+@using Sandbox;
+@using Sandbox.UI;
+@using System;
+@inherits PanelComponent
+@namespace Sandbox
+
+<root>
+    <div class="reticle">
+        <div class=@( _canStartGrapple ? "reticle-ring ready" : "reticle-ring" )></div>
+    </div>
+
+    <div class="round-header">
+        <div class="round-status">
+            <div class="round-copy">
+                <div class="phase">@_phase</div>
+                <div class="objective">@_objective</div>
+            </div>
+            @if ( _seconds > 0 )
+            {
+                <div class=@( _phase != "Warmup" && _seconds <= 30 ? "clock low" : "clock" )>@Clock</div>
+            }
+        </div>
+    </div>
+
+    @if ( _showStamina || _showBoost )
+    {
+        <div class="movement-status">
+            @if ( _showStamina )
+            {
+                <div class="meter">
+                    <div class="meter-heading">
+                        <span>Wallride</span>
+                        <span class="stamina-value">@($"{_stamina}%")</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class=@( _stamina <= 20 ? "meter-fill low" : "meter-fill" )
+                             style=@($"width: {_stamina}%;")></div>
+                    </div>
+                    @if ( !string.IsNullOrWhiteSpace( _wallrideButton ) )
+                    {
+                        <div class="movement-hint">
+                            <span class="key">@_wallrideButton</span>
+                            <span>Hold beside a wall in midair</span>
+                        </div>
+                    }
+                </div>
+            }
+            @if ( _showBoost )
+            {
+                <div class="meter">
+                    <div class="meter-heading">
+                        <span>Web boost</span>
+                        <span class="boost-status">@_boostStatus</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill boost" style=@($"width: {_boostPercent}%;")></div>
+                    </div>
+                    @if ( !string.IsNullOrWhiteSpace( _boostButton ) )
+                    {
+                        <div class="movement-hint">
+                            <span class="key">@_boostButton</span>
+                            <span>Press while attached</span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+</root>
+
+@code
+{
+    [Property] public WebSlingerGameplay Gameplay { get; set; }
+
+    private WallJumpSlide _movement;
+    private WebSlinger _webSlinger;
+    private string _phase;
+    private string _objective;
+    private string _wallrideButton;
+    private string _boostButton;
+    private string _boostStatus;
+    private int _seconds;
+    private int _stamina;
+    private int _boostPercent;
+    private bool _showStamina;
+    private bool _showBoost;
+    private bool _canStartGrapple;
+
+    private string Clock => $"{_seconds / 60:00}:{_seconds % 60:00}";
+
+    protected override int BuildHash()
+    {
+        UpdateRoundStatus();
+
+        if ( !_webSlinger.IsValid() || _webSlinger.IsProxy )
+            _webSlinger = Scene.GetAllComponents<WebSlinger>().FirstOrDefault( webSlinger => !webSlinger.IsProxy );
+
+        _canStartGrapple = _webSlinger.IsValid() && _webSlinger.CanStartGrapple;
+        UpdateBoostStatus();
+
+        if ( !_movement.IsValid() || _movement.IsProxy )
+            _movement = Scene.GetAllComponents<WallJumpSlide>().FirstOrDefault( movement => !movement.IsProxy );
+
+        _showStamina = _movement.IsValid() && _movement.MaxStamina > 0f;
+        _stamina = _showStamina
+            ? (int)Math.Round( Math.Clamp( _movement.Stamina / _movement.MaxStamina, 0f, 1f ) * 100f )
+            : 0;
+        var binding = _showStamina ? Input.GetButtonOrigin( WallJumpSlide.WallrideAction ) : null;
+        _wallrideButton = string.Equals( binding, "mouse2", StringComparison.OrdinalIgnoreCase ) ? "RMB" : binding;
+
+        var hudHash = HashCode.Combine( _phase, _objective, _seconds, _stamina, _showStamina, _wallrideButton, _canStartGrapple );
+        return HashCode.Combine( hudHash, _showBoost, _boostPercent, _boostStatus, _boostButton );
+    }
+
+    private void UpdateBoostStatus()
+    {
+        _showBoost = _webSlinger.IsValid() && _webSlinger.BoostDuration > 0f;
+        if ( !_showBoost ) return;
+
+        _boostPercent = (int)Math.Round( _webSlinger.BoostCharge * 100f );
+        if ( _webSlinger.IsBoosting )
+            _boostStatus = "Boosting";
+        else if ( _webSlinger.IsBoostOnCooldown )
+            _boostStatus = "Cooldown";
+        else
+            _boostStatus = _webSlinger.IsGrappling ? "Ready" : "Attach a web";
+
+        var binding = Input.GetButtonOrigin( WebSlinger.BoostAction );
+        _boostButton = string.Equals( binding, "shift", StringComparison.OrdinalIgnoreCase ) ? "Shift" : binding;
+    }
+
+    private void UpdateRoundStatus()
+    {
+        var warmup = Gameplay?.Warmup;
+        if ( Gameplay.IsValid() && Gameplay.IsStarted )
+        {
+            _phase = Gameplay.PlayerHasPizza ? "Delivery" : "Pickup";
+            _seconds = Gameplay.TimeRemaining;
+
+            var carrier = Gameplay.PizzaPlayer;
+            if ( !Gameplay.PlayerHasPizza )
+            {
+                _objective = "Reach the pizza first";
+            }
+            else if ( carrier is { IsProxy: false } )
+            {
+                _objective = Gameplay.HasDeliveryDestination
+                    ? $"Deliver to {Gameplay.CurrentDestinationLabel}"
+                    : "You have the pizza";
+            }
+            else
+            {
+                _objective = carrier?.GameObject.Name is { Length: > 0 } courier
+                    ? $"Chase {courier}"
+                    : "Find the pizza carrier";
+            }
+            return;
+        }
+
+        _seconds = warmup?.TimeRemaining ?? 0;
+        _phase = "Warmup";
+        _objective = _seconds > 0 ? "Pizza spawns soon" : "Waiting for the round";
+    }
+}

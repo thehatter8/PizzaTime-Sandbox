@@ -1,0 +1,97 @@
+{
+  "editor.openscenes": {
+    "Value": "[\u0022scenes/minimal.scene\u0022,\u0022newbest.scene\u0022]",
+    "Timeout": 1800036519,
+    "DeleteAt": 0
+  },
+  "editor.activescene": {
+    "Value": "\u0022newbest.scene\u0022",
+    "Timeout": 1800036519,
+    "DeleteAt": 0
+  },
+  "LocalAssetBrowser.History": {
+    "Value": "[\u0022C:\\\\Users\\\\Cody\\\\Documents\\\\PizzaTime\\\\Assets\u0022]",
+    "Timeout": 1800033039,
+    "DeleteAt": 0
+  },
+  "LocalAssetBrowser.HistoryIdx": {
+    "Value": "0",
+    "Timeout": 1800033039,
+    "DeleteAt": 0
+  },
+  "scenes/minimal.scene.Viewport0": {
+    "Value": "{\u0022CameraPosition\u0022:\u0022-267.451996,-379.653015,297.790314\u0022,\u0022CameraRotation\u0022:\u0022-0.144858196,0.286023915,0.427963108,0.845017076\u0022,\u0022CameraOrthoHeight\u0022:1000,\u0022CameraOrtho\u0022:false}",
+    "Timeout": 1800036714,
+    "DeleteAt": 0
+  },
+  "SceneView.Viewport0.Settings": {
+    "Value": "{\u0022CameraPosition\u0022:\u0022-267.451996,-379.653015,297.790314\u0022,\u0022CameraRotation\u0022:\u0022-0.144858196,0.286023915,0.427963108,0.845017076\u0022,\u0022View\u0022:0,\u0022RenderMode\u0022:0,\u0022WireframeMode\u0022:false,\u0022Shading\u0022:0,\u0022EnablePostProcessing\u0022:true,\u0022EnablePrefabLighting\u0022:true,\u0022ShowSkyIn2D\u0022:true,\u0022ShowGrid\u0022:true,\u0022GridOpacity\u0022:0.2,\u0022GridAxis\u0022:0,\u0022CameraOrthoHeight\u0022:1000}",
+    "Timeout": 1800036714,
+    "DeleteAt": 0
+  },
+  "newbest.scene.Viewport0": {
+    "Value": "{\u0022CameraPosition\u0022:\u0022-1209.81177,-231.67984,-10956.8867\u0022,\u0022CameraRotation\u0022:\u00220.0156554431,0.00110200269,0.997408867,-0.0702086315\u0022,\u0022CameraOrthoHeight\u0022:1000,\u0022CameraOrtho\u0022:false}",
+    "Timeout": 1800036714,
+    "DeleteAt": 0
+  },
+  "LocalAssetBrowser.ViewMode": {
+    "Value": "0",
+    "Timeout": 1799975246,
+    "DeleteAt": 0
+  },
+  "LocalAssetBrowser.ShowJunkFiles": {
+    "Value": "false",
+    "Timeout": 1799975246,
+    "DeleteAt": 0
+  },
+  "LocalAssetBrowser.HideNonAssets": {
+    "Value": "false",
+    "Timeout": 1799975246,
+    "DeleteAt": 0
+  },
+  "LocalAssetBrowser.ShowRecursiveFiles": {
+    "Value": "false",
+    "Timeout": 1799975246,
+    "DeleteAt": 0
+  },
+  "LocalAssetBrowser.Search": {
+    "Value": "\u0022\u0022",
+    "Timeout": 1799975246,
+    "DeleteAt": 0
+  },
+  "LocalAssetBrowser.ActiveTags": {
+    "Value": "\u0022\u0022",
+    "Timeout": 1799975246,
+    "DeleteAt": 0
+  },
+  "LocalAssetBrowser.ExcludedTags": {
+    "Value": "\u0022\u0022",
+    "Timeout": 1799975246,
+    "DeleteAt": 0
+  },
+  ".Viewport0": {
+    "Value": "{\u0022CameraPosition\u0022:\u0022-1209.81177,-231.67984,-10956.8867\u0022,\u0022CameraRotation\u0022:\u00220.0156554431,0.00110200269,0.997408867,-0.0702086315\u0022,\u0022CameraOrthoHeight\u0022:1000,\u0022CameraOrtho\u0022:false}",
+    "Timeout": 1799980511,
+    "DeleteAt": 0
+  },
+  "Window.SboxSceneEditor.Dock": {
+    "Value": "AAAEdnjajZTdUsIwEIXvfYqd3iOtRZSZUqbCoMyIooBex3aFDCHLJAHR8eFNAaHlp3rVZvfkfJvtpkFjORWwQKU5ybrjnbsOoIwp4XJUd4aDdunaaYTBk4mSBZMxJi2KJzbX/9QGp/Cy3ejAUKPKrpskDePSRtZLlEYx8cqTEZq6k1s6YbBVQ1sQMyu8a\u002BP9meDG2PCj4naLzaT236n9XFof32oihQwG7G0DmiuFaeqOo2IqHn9ayZoDD2yK2QQ0BWlMUlQ5DMqp0Slk6T/I/KnsUdhopdgrYE92rIgM4CIDiLS2LjeKPmy3923zybxtnk9Sk8A/ybUMuUsLjtBlk0NuCxcwIBJ6Z\u002BgdMCMhKF71slB22xvCM2qaqxgLhT1U76Sm6VAWyfooME6p0EdTaDiUCRXlu3yZ7eoRgw70mMTiNmTbmJf9Th//Qh1W/SvwXB9cCMrriH1u5vLkcHSkntnD0sEH2iUKhuKej8bpvTtxKVZF\u002BG7FllW9BK9SO1pZeXuP7fuJv0Z49gNFDnPT",
+    "Timeout": 1799987764,
+    "DeleteAt": 0
+  },
+  "SceneView.Layout": {
+    "Value": "{\u0022Layout\u0022:0,\u0022SplitterState\u0022:[]}",
+    "Timeout": 1799987764,
+    "DeleteAt": 0
+  },
+  "gizmo.settings": {
+    "Value": "{\u0022EditMode\u0022:\u0022position\u0022,\u0022Selection\u0022:true,\u0022ViewMode\u0022:\u00223d\u0022,\u0022GizmosEnabled\u0022:true,\u0022GizmoScale\u0022:1,\u0022WorldSpaceGizmos\u0022:false,\u0022GizmoDepthTest\u0022:false,\u0022GizmoRenderDistance\u0022:0,\u0022GridSpacing\u0022:32,\u0022SnapToGrid\u0022:false,\u0022SnapToAngles\u0022:true,\u0022AngleSpacing\u0022:15,\u0022GlobalSpace\u0022:false,\u0022DebugActionGraphs\u0022:false,\u0022DisabledGizmos\u0022:{}}",
+    "Timeout": 1799987765,
+    "DeleteAt": 0
+  },
+  "ProjectSettings.LastCategory": {
+    "Value": "Packages",
+    "Timeout": 1799983787,
+    "DeleteAt": 0
+  }
+}
