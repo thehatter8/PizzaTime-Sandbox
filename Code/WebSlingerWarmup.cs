@@ -30,5 +30,8 @@ public sealed class WebSlingerWarmup : Component
 			Sound.Play( PizzaSound );
 	}
 
-	internal void ResetWarmup() => WarmupEndsAt = 0;
+	internal void ResetWarmup()
+	{
+		if ( Networking.IsHost ) WarmupEndsAt = 0;
+	}
 }

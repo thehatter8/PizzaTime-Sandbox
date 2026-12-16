@@ -6,20 +6,26 @@ public sealed class PizzaPlayerSpawner : Component, Component.INetworkListener
 	[Property] public GameObject PlayerPrefab { get; set; }
 	[Property] public MapInstance Map { get; set; }
 
-	private readonly HashSet<Connection> _pending = new();
+	private static readonly double[] RetryDelays = [0.25, 0.5, 1.0];
+	private readonly Dictionary<Connection, PendingSpawn> _pending = new();
+	private readonly record struct PendingSpawn( int Failures, double NextAttemptAt );
 
 	void INetworkListener.OnActive( Connection connection )
 	{
 		if ( Networking.IsHost && !connection.IsDedicatedServer )
-			_pending.Add( connection );
+			_pending.TryAdd( connection, default );
 	}
+
+	void INetworkListener.OnDisconnected( Connection connection ) => _pending.Remove( connection );
 
 	void INetworkListener.OnBecameHost( Connection previousHost )
 	{
+		_pending.Clear();
+		var existingOwners = Scene.GetAllComponents<PlayerController>().Select( player => player.Network.Owner ).ToHashSet();
 		foreach ( var connection in Connection.All )
 		{
-			if ( connection != previousHost && !connection.IsDedicatedServer )
-				_pending.Add( connection );
+			if ( connection != previousHost && connection.IsActive && !connection.IsDedicatedServer && !existingOwners.Contains( connection ) )
+				_pending.TryAdd( connection, default );
 		}
 	}
 
@@ -27,39 +33,62 @@ public sealed class PizzaPlayerSpawner : Component, Component.INetworkListener
 	{
 		if ( !Networking.IsHost || _pending.Count == 0 || (Map.IsValid() && !Map.IsLoaded) ) return;
 
-		foreach ( var connection in _pending )
-		{
-			if ( connection.IsActive )
-				SpawnPlayer( connection );
-		}
-		_pending.Clear();
-	}
-
-	private void SpawnPlayer( Connection connection )
-	{
 		if ( !PlayerPrefab.IsValid() )
 		{
 			Log.Warning( "PizzaPlayerSpawner needs a player prefab." );
+			_pending.Clear();
 			return;
 		}
 
+		var now = Time.NowDouble;
+		foreach ( var connection in _pending.Keys.ToArray() )
+		{
+			if ( !_pending.TryGetValue( connection, out var pending ) ) continue;
+			if ( !connection.IsActive )
+			{
+				_pending.Remove( connection );
+				continue;
+			}
+			if ( now < pending.NextAttemptAt ) continue;
+
+			if ( TrySpawnPlayer( connection ) )
+			{
+				_pending.Remove( connection );
+				continue;
+			}
+
+			// A network spawn can invoke callbacks that remove this pending connection.
+			if ( !_pending.ContainsKey( connection ) ) continue;
+			if ( pending.Failures < RetryDelays.Length )
+			{
+				_pending[connection] = new PendingSpawn( pending.Failures + 1, now + RetryDelays[pending.Failures] );
+				continue;
+			}
+
+			_pending.Remove( connection );
+			Log.Warning( $"Could not spawn a player for {connection.DisplayName} after {pending.Failures + 1} attempts." );
+		}
+	}
+
+	private bool TrySpawnPlayer( Connection connection )
+	{
 		var players = Scene.GetAllComponents<PlayerController>().ToArray();
-		if ( players.Any( player => player.Network.Owner == connection ) ) return;
+		if ( players.Any( player => player.Network.Owner == connection ) ) return true;
 
 		var spawn = WorldTransform.WithPosition( FindSpawnPosition( players ) );
 		var pawn = PlayerPrefab.Clone( spawn, Scene, false, connection.DisplayName );
 
-		if ( !pawn.NetworkSpawn( new NetworkSpawnOptions
+		if ( !pawn.IsValid() ) return false;
+		if ( pawn.NetworkSpawn( new NetworkSpawnOptions
 		{
 			Owner = connection,
 			OwnerTransfer = OwnerTransfer.Fixed,
 			OrphanedMode = NetworkOrphaned.Destroy,
 			AlwaysTransmit = true
-		} ) )
-		{
-			pawn.Destroy();
-			Log.Warning( $"Could not spawn a player for {connection.DisplayName}." );
-		}
+		} ) ) return true;
+
+		pawn.Destroy();
+		return false;
 	}
 
 	private Vector3 FindSpawnPosition( PlayerController[] players )

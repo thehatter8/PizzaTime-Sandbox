@@ -2,6 +2,13 @@ using Sandbox;
 using System;
 using System.Collections.Generic;
 
+public enum PizzaRoundPhase
+{
+	Warmup,
+	Pickup,
+	Delivery
+}
+
 public sealed class WebSlingerGameplay : Component
 {
 	[Property] public int Duration { get; set; } = 600;
@@ -18,7 +25,11 @@ public sealed class WebSlingerGameplay : Component
 	[Sync( SyncFlags.FromHost )] public Guid ObjectiveId { get; private set; }
 
 	public bool IsStarted => RoundEndsAt > 0;
-	public int TimeRemaining => Math.Max( 0, (int)Math.Ceiling( RoundEndsAt - Time.NowDouble ) );
+	public PizzaRoundPhase Phase => !IsStarted ? PizzaRoundPhase.Warmup
+		: PlayerHasPizza ? PizzaRoundPhase.Delivery : PizzaRoundPhase.Pickup;
+	public int TimeRemaining => IsStarted
+		? Math.Max( 0, (int)Math.Ceiling( RoundEndsAt - Time.NowDouble ) )
+		: Warmup.IsValid() ? Warmup.TimeRemaining : 0;
 	public bool PlayerHasPizza => PizzaPlayerId != Guid.Empty;
 	public PlayerController PizzaPlayer => PlayerHasPizza ? Scene.Directory.FindComponentByGuid( PizzaPlayerId ) as PlayerController : null;
 	public bool HasDeliveryDestination => DestinationIndex >= 0 && DestinationIndex < DestinationLocations.Length
@@ -82,33 +93,42 @@ public sealed class WebSlingerGameplay : Component
 	{
 		if ( !Networking.IsHost || !Warmup.IsValid() || !Warmup.IsFinished ) return;
 
-		if ( !IsStarted )
-		{
-			if ( !Scene.GetAllComponents<PlayerController>().Any( WebSlingerWarmup.CanDeliver ) )
-			{
-				Warmup.ResetWarmup();
-				return;
-			}
-
-			SpawnPizza();
-			RoundEndsAt = Time.NowDouble + Math.Max( 0, Duration );
-			Warmup.PlayPizzaSound();
-			return;
-		}
-
-		if ( Time.NowDouble >= RoundEndsAt )
+		if ( IsStarted && Time.NowDouble >= RoundEndsAt )
 		{
 			Log.Info( "Gameplay timer finished!" );
 			EndRound();
 			return;
 		}
 
-		if ( !PlayerHasPizza )
+		switch ( Phase )
 		{
-			TryPickUpPizza();
+			case PizzaRoundPhase.Warmup:
+				StartRound();
+				break;
+			case PizzaRoundPhase.Pickup:
+				TryPickUpPizza();
+				break;
+			case PizzaRoundPhase.Delivery:
+				UpdateDelivery();
+				break;
+		}
+	}
+
+	private void StartRound()
+	{
+		if ( !Scene.GetAllComponents<PlayerController>().Any( WebSlingerWarmup.CanDeliver ) )
+		{
+			Warmup.ResetWarmup();
 			return;
 		}
 
+		SpawnPizza();
+		RoundEndsAt = Time.NowDouble + Math.Max( 0, Duration );
+		Warmup.PlayPizzaSound();
+	}
+
+	private void UpdateDelivery()
+	{
 		var player = PizzaPlayer;
 		if ( !WebSlingerWarmup.CanDeliver( player ) || !HasDeliveryDestination )
 		{

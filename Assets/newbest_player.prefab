@@ -210,12 +210,18 @@
         "OnComponentStart": null,
         "OnComponentUpdate": null,
         "PullStrength": 1500,
-        "RopeDampingFactor": 10,
-        "RopeSegments": 20,
-        "RopeSlack": 3,
-        "RopeStiffness": 0.8,
-        "RopeWidth": 1,
         "StopDistance": 50
+      },
+      {
+        "__type": "WebRopeVisual",
+        "__guid": "299d94ce-866e-492a-9e0c-18f6fba2f313",
+        "__enabled": true,
+        "Flags": 0,
+        "RopeDampingFactor": 10,
+        "RopeSegments": 10,
+        "RopeSlack": 2.5,
+        "RopeStiffness": 0.8,
+        "RopeWidth": 1
       },
       {
         "__type": "FirstPersonCameraClearance",

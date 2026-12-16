@@ -9,7 +9,7 @@
         <div class=@( _canStartGrapple ? "reticle-ring ready" : "reticle-ring" )></div>
     </div>
 
-    <div class="round-header">
+    <div class=@( _moveSpeed.HasValue ? "round-header with-speed" : "round-header" )>
         <div class="round-status">
             <div class="round-copy">
                 <div class="phase">@_phase</div>
@@ -17,21 +17,25 @@
             </div>
             @if ( _seconds > 0 )
             {
-                <div class=@( _phase != "Warmup" && _seconds <= 30 ? "clock low" : "clock" )>@Clock</div>
+                <div class=@( _phase != PizzaRoundPhase.Warmup && _seconds <= 30 ? "clock low" : "clock" )>@Clock</div>
             }
         </div>
     </div>
 
-    @if ( _showStamina || _showBoost || _moveSpeed.HasValue )
+    @if ( _moveSpeed is int speed )
+    {
+        <div class="speed-status">
+            <div class="speed-label">Speed</div>
+            <div class="speed-value">
+                <span>@speed</span>
+                <span class="speed-unit">u/s</span>
+            </div>
+        </div>
+    }
+
+    @if ( _showStamina || _showBoost )
     {
         <div class="movement-status">
-            @if ( _moveSpeed is int speed )
-            {
-                <div class="meter-heading">
-                    <span>Speed</span>
-                    <span>@speed u/s</span>
-                </div>
-            }
             @if ( _showStamina )
             {
                 <div class="meter">
@@ -81,7 +85,7 @@
 
     private WallJumpSlide _movement;
     private WebSlinger _webSlinger;
-    private string _phase;
+    private PizzaRoundPhase _phase;
     private string _objective;
     private string _wallrideButton;
     private string _boostButton;
@@ -141,34 +145,32 @@
 
     private void UpdateRoundStatus()
     {
-        var warmup = Gameplay?.Warmup;
-        if ( Gameplay.IsValid() && Gameplay.IsStarted )
-        {
-            _phase = Gameplay.PlayerHasPizza ? "Delivery" : "Pickup";
-            _seconds = Gameplay.TimeRemaining;
+        _phase = Gameplay.IsValid() ? Gameplay.Phase : PizzaRoundPhase.Warmup;
+        _seconds = Gameplay.IsValid() ? Gameplay.TimeRemaining : 0;
 
-            var carrier = Gameplay.PizzaPlayer;
-            if ( !Gameplay.PlayerHasPizza )
-            {
-                _objective = "Reach the pizza first";
-            }
-            else if ( carrier is { IsProxy: false } )
-            {
-                _objective = Gameplay.HasDeliveryDestination
-                    ? $"Deliver to {Gameplay.CurrentDestinationLabel}"
-                    : "You have the pizza";
-            }
-            else
-            {
-                _objective = carrier?.GameObject.Name is { Length: > 0 } courier
-                    ? $"Chase {courier}"
-                    : "Find the pizza carrier";
-            }
+        if ( _phase == PizzaRoundPhase.Warmup )
+        {
+            _objective = _seconds > 0 ? "Pizza spawns soon" : "Waiting for the round";
             return;
         }
 
-        _seconds = warmup?.TimeRemaining ?? 0;
-        _phase = "Warmup";
-        _objective = _seconds > 0 ? "Pizza spawns soon" : "Waiting for the round";
+        if ( _phase == PizzaRoundPhase.Pickup )
+        {
+            _objective = "Reach the pizza first";
+            return;
+        }
+
+        var carrier = Gameplay.PizzaPlayer;
+        if ( carrier is { IsProxy: false } )
+        {
+            _objective = Gameplay.HasDeliveryDestination
+                ? $"Deliver to {Gameplay.CurrentDestinationLabel}"
+                : "You have the pizza";
+            return;
+        }
+
+        _objective = carrier?.GameObject.Name is { Length: > 0 } courier
+            ? $"Chase {courier}"
+            : "Find the pizza carrier";
     }
 }

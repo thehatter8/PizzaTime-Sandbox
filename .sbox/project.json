@@ -1,37 +1,37 @@
 {
   "editor.openscenes": {
-    "Value": "[\u0022scenes/minimal.scene\u0022,\u0022newbest.scene\u0022,\u0022bestversion_sofar.scene\u0022]",
-    "Timeout": 1800039851,
+    "Value": "[\u0022newbest.scene\u0022]",
+    "Timeout": 1800046691,
     "DeleteAt": 0
   },
   "editor.activescene": {
     "Value": "\u0022newbest.scene\u0022",
-    "Timeout": 1800039851,
+    "Timeout": 1800046691,
     "DeleteAt": 0
   },
   "LocalAssetBrowser.History": {
     "Value": "[\u0022C:\\\\Users\\\\Cody\\\\Documents\\\\PizzaTime\\\\Assets\u0022]",
-    "Timeout": 1800033039,
+    "Timeout": 1800045967,
     "DeleteAt": 0
   },
   "LocalAssetBrowser.HistoryIdx": {
     "Value": "0",
-    "Timeout": 1800033039,
+    "Timeout": 1800045967,
     "DeleteAt": 0
   },
   "scenes/minimal.scene.Viewport0": {
     "Value": "{\u0022CameraPosition\u0022:\u0022-267.451996,-379.653015,297.790314\u0022,\u0022CameraRotation\u0022:\u0022-0.144858196,0.286023915,0.427963108,0.845017076\u0022,\u0022CameraOrthoHeight\u0022:1000,\u0022CameraOrtho\u0022:false}",
-    "Timeout": 1800039954,
+    "Timeout": 1800043758,
     "DeleteAt": 0
   },
   "SceneView.Viewport0.Settings": {
-    "Value": "{\u0022CameraPosition\u0022:\u0022-267.451996,-379.653015,297.790314\u0022,\u0022CameraRotation\u0022:\u0022-0.144858196,0.286023915,0.427963108,0.845017076\u0022,\u0022View\u0022:0,\u0022RenderMode\u0022:0,\u0022WireframeMode\u0022:false,\u0022Shading\u0022:0,\u0022EnablePostProcessing\u0022:true,\u0022EnablePrefabLighting\u0022:true,\u0022ShowSkyIn2D\u0022:true,\u0022ShowGrid\u0022:true,\u0022GridOpacity\u0022:0.2,\u0022GridAxis\u0022:0,\u0022CameraOrthoHeight\u0022:1000}",
-    "Timeout": 1800039954,
+    "Value": "{\u0022CameraPosition\u0022:\u0022-1209.81177,-231.67984,-10956.8867\u0022,\u0022CameraRotation\u0022:\u00220.0156554431,0.00110200269,0.997408867,-0.0702086315\u0022,\u0022View\u0022:0,\u0022RenderMode\u0022:0,\u0022WireframeMode\u0022:false,\u0022Shading\u0022:0,\u0022EnablePostProcessing\u0022:true,\u0022EnablePrefabLighting\u0022:true,\u0022ShowSkyIn2D\u0022:true,\u0022ShowGrid\u0022:true,\u0022GridOpacity\u0022:0.2,\u0022GridAxis\u0022:0,\u0022CameraOrthoHeight\u0022:1000}",
+    "Timeout": 1800047542,
     "DeleteAt": 0
   },
   "newbest.scene.Viewport0": {
     "Value": "{\u0022CameraPosition\u0022:\u0022-1209.81177,-231.67984,-10956.8867\u0022,\u0022CameraRotation\u0022:\u00220.0156554431,0.00110200269,0.997408867,-0.0702086315\u0022,\u0022CameraOrthoHeight\u0022:1000,\u0022CameraOrtho\u0022:false}",
-    "Timeout": 1800039954,
+    "Timeout": 1800047542,
     "DeleteAt": 0
   },
   "LocalAssetBrowser.ViewMode": {
@@ -90,13 +90,13 @@
     "DeleteAt": 0
   },
   "ProjectSettings.LastCategory": {
-    "Value": "Packages",
-    "Timeout": 1799983787,
+    "Value": "Compiler",
+    "Timeout": 1800047243,
     "DeleteAt": 0
   },
   "bestversion_sofar.scene.Viewport0": {
     "Value": "{\u0022CameraPosition\u0022:\u0022-730.591492,0,-10956.5439\u0022,\u0022CameraRotation\u0022:\u00220,0,0,1\u0022,\u0022CameraOrthoHeight\u0022:1000,\u0022CameraOrtho\u0022:false}",
-    "Timeout": 1800039954,
+    "Timeout": 1800043758,
     "DeleteAt": 0
   }
 }

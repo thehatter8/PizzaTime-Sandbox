@@ -1,25 +1,39 @@
 {
   "Source": "pizzaplayer.prefab",
-  "Job": "97e2f64a07dd45b0a2c7aa36977a928e",
+  "Job": "33675b4dfa8c489c8ce41719fcd6056f",
   "Outputs": {
     "pizzaplayer.prefab_c": {
-      "Size": 20092,
-      "Time": 639329699132831684,
-      "Hash": "e52d41f34345f479"
+      "Size": 20385,
+      "Time": 639330461508181167,
+      "Hash": "003b37f2db42a4db"
     }
   },
   "Inputs": [
     {
-      "Path": "C:/Users/Cody/Documents/PizzaTime/Assets/pizzaplayer.prefab",
+      "Path": "c:/users/cody/documents/pizzatime/assets/pizzaplayer.prefab",
       "Exists": true,
-      "Checksum": 1018959839,
-      "Size": 32873,
-      "Time": 639329699132448029
+      "Checksum": 2980933751,
+      "Size": 33037,
+      "Time": 639330461502376769
+    },
+    {
+      "Path": "c:/users/cody/documents/pizzatime/assets/pizzaplayer.prefab_d",
+      "Exists": false,
+      "Checksum": 0,
+      "Size": -1,
+      "Time": -1
     }
   ],
-  "Special": [],
+  "Special": [
+    {
+      "Compiler": "ResourceCompiler",
+      "Data": 0,
+      "Name": "Compiled reads recorded",
+      "Fingerprint": 1
+    }
+  ],
   "Arguments": {},
   "Prerequisites": [],
   "ChangedWhileCompiling": false,
-  "Seconds": 0
+  "Seconds": 0.11
 }

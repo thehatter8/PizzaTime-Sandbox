@@ -238,6 +238,12 @@
         "StopDistance": 50
       },
       {
+        "__type": "WebRopeVisual",
+        "__guid": "8bc26979-1af6-4b16-a85d-fc4faff1cba5",
+        "__enabled": true,
+        "Flags": 0
+      },
+      {
         "__type": "Sandbox.CircleCrosshair",
         "__guid": "9c99eb15-a831-40f9-af5e-90fbfefcafac",
         "__enabled": true,

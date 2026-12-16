@@ -15,7 +15,7 @@ GameplayTimer {
 	font-family: Inter;
 	color: $ink;
 
-	.round-status, .movement-status {
+	.round-status, .movement-status, .speed-status {
 		background-color: $panel;
 		border: 1px solid $outline;
 		border-radius: 10px;
@@ -28,6 +28,11 @@ GameplayTimer {
 		right: 0;
 		top: 24px;
 		justify-content: center;
+
+		&.with-speed {
+			left: 150px;
+			right: 150px;
+		}
 	}
 
 	.round-status {
@@ -91,6 +96,32 @@ GameplayTimer {
 		&.ready {
 			border-color: white;
 		}
+	}
+
+	.speed-status {
+		position: absolute;
+		top: 24px;
+		right: 24px;
+		width: 112px;
+		min-height: 66px;
+		padding: 8px 12px;
+		flex-direction: column;
+		align-items: flex-end;
+		justify-content: center;
+		gap: 2px;
+	}
+
+	.speed-label, .speed-unit {
+		color: $muted;
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.speed-value {
+		align-items: baseline;
+		gap: 4px;
+		font-size: 23px;
+		font-weight: 700;
 	}
 
 	.movement-status {
